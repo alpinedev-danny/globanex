@@ -1,11 +1,11 @@
 {
   "crons": [
     {
-      "path": "/api/refresh",
+      "path": "/api/cleaner",
       "schedule": "0 0 * * *"
     },
     {
-      "path": "/api/cleaner",
+      "path": "/api/refresh",
       "schedule": "0 0 * * *"
     }
   ]
