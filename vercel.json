@@ -1,0 +1,12 @@
+{
+  "cron": [
+    {
+      "path": "/api/refresh",
+      "schedule": "0 */4 * * *"
+    },
+    {
+      "path": "/api/cleaner",
+      "schedule": "0 */4 * * *"
+    }
+  ]
+}

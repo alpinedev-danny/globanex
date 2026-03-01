@@ -2,7 +2,10 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import ArticleModel from '@/models/Article';
 
-export async function DELETE() {
+export async function GET(req: Request) {
+  if (req.headers.get('Authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     await dbConnect();
 
@@ -33,6 +36,6 @@ export async function DELETE() {
     });
   } catch (err) {
     console.error(err);
-    return NextResponse.json({ error: 'delete failed' }, { status: 500 });
+    return NextResponse.json({ error: 'cleaner failed' }, { status: 500 });
   }
 }

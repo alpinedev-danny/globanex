@@ -10,7 +10,10 @@ function cleanContent(text?: string): string {
     .trim();
 }
 
-export async function GET() {
+export async function GET(req: Request) {
+  if (req.headers.get('Authorization') !== `Bearer ${process.env.CRON_SECRET}`) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     await dbConnect();
 
