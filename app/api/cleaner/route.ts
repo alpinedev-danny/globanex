@@ -18,7 +18,7 @@ export async function DELETE() {
     }
 
     // delete 70%
-    const countToDelete = Math.floor(items.length * 0.7);
+    const countToDelete = Math.floor(items.length * 0.4);
     const toDelete = items.slice(0, countToDelete);
 
     if (toDelete.length > 0) {
