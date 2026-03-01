@@ -1,0 +1,38 @@
+import { NextResponse } from 'next/server';
+import dbConnect from '@/lib/mongodb';
+import ArticleModel from '@/models/Article';
+
+export async function DELETE() {
+  try {
+    await dbConnect();
+
+    // find only docs created by newsapi
+    const items = await ArticleModel.find({ createdBy: 'newsapi' });
+
+    if (items.length === 0) {
+      return NextResponse.json({
+        success: true,
+        deleted: 0,
+        message: 'no items to delete'
+      });
+    }
+
+    // delete 70%
+    const countToDelete = Math.floor(items.length * 0.7);
+    const toDelete = items.slice(0, countToDelete);
+
+    if (toDelete.length > 0) {
+      await ArticleModel.deleteMany({
+        _id: { $in: toDelete.map(item => item._id) }
+      });
+    }
+
+    return NextResponse.json({
+      success: true,
+      deleted: toDelete.length
+    });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: 'delete failed' }, { status: 500 });
+  }
+}
