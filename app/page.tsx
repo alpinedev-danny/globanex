@@ -238,7 +238,6 @@ export default async function HomePage() {
                 Subscribe Free
               </button>
             </div>
-
             {/* Topics */}
             <div style={{ border: "1px solid #e8e8e8", borderTop: "3px solid #1a1a1a", padding: "1.25rem" }}>
               <h3 style={{ fontSize: "0.7rem", fontWeight: "800", textTransform: "uppercase", marginBottom: "0.75rem" }}>
