@@ -203,6 +203,7 @@ body {
   display: inline-block;
   transition: color 0.15s, background 0.15s;
 }
+
 .cat-nav-link:hover {
   color: #c1121f;
   background: #fef2f2;
